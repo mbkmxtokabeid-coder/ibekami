@@ -1,5 +1,5 @@
-<footer id="footer" class="bg-[#ff9100] dark:bg-[#994500] pt-12 pb-20 sm:pb-16 lg:pb-12 px-5 sm:px-6 text-black transition-colors duration-200">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10 sm:mb-12">
+<footer id="footer" class="bg-[#ff9100] dark:bg-[#994500] pt-12 pb-6 px-5 sm:px-6 text-black transition-colors duration-200">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10 sm:mb-14">
         
         {{-- Media Sosial --}}
         <div class="sm:col-span-1 lg:col-span-1">
@@ -139,6 +139,8 @@
     </div>
 
     {{-- Copyright --}}
+    <!-- <div class="max-w-7xl mx-auto pt-6 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-6 text-black text-center md:text-left"> -->
+    
     <div class="max-w-7xl mx-auto pt-6 border-t border-white/20 flex flex-col md:flex-row justify-between items-center md:items-start gap-3 sm:gap-6 text-black text-center md:text-left">
         <div class="text-center md:text-left">
             {{-- Mobile & Tablet: © + Kepanjangan di Atas, Hak Cipta di Baris Kedua --}}
@@ -158,7 +160,7 @@
                 <span class="text-black/90 whitespace-nowrap">{{ __('messages.all_rights_reserved') }}.</span>
             </p>
         </div>
-        <div class="flex items-center gap-2 shrink-0 mt-0.5 md:mt-0 pt-0.5 md:pt-0 leading-normal">
+        <div class="flex items-center gap-2 shrink-0 mt-2 md:mt-3 pt-0.5 md:pt-0 leading-normal">
              <div class="w-1.5 h-1.5 rounded-full bg-white/60"></div>
              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-black opacity-90">{{ __('messages.indonesia') }}</span>
         </div>
