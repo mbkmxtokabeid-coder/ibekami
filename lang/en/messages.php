@@ -38,6 +38,10 @@ return [
     'consultation_desc' => 'Free consultation & direct ordering with our admin.',
     'ask_via_whatsapp' => 'Ask via WhatsApp',
     'page' => 'Page',
+    'jump_to_page' => 'Jump to page',
+    'page_min_error' => 'Value must be greater than or equal to 1.',
+    'page_max_error' => 'Value must be less than or equal to :max.',
+    'page_invalid_error' => 'Please enter a valid page number.',
     
     // Hero Section
     'discover_products' => 'Discover Best Products',

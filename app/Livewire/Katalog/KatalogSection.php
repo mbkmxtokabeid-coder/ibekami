@@ -73,7 +73,7 @@ class KatalogSection extends Component
 
     public function setPage(int $page): void
     {
-        $this->page = $page;
+        $this->page = max(1, $page);
     }
 
     public function nextPage(): void

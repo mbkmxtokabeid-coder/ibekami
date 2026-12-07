@@ -38,6 +38,10 @@ return [
     'consultation_desc' => 'Konsultasi & pemesanan langsung dengan admin kami.',
     'ask_via_whatsapp' => 'Tanya via WhatsApp',
     'page' => 'Hal',
+    'jump_to_page' => 'Lompat ke halaman',
+    'page_min_error' => 'Nilai harus lebih besar atau sama dengan 1.',
+    'page_max_error' => 'Nilai harus kurang dari atau sama dengan :max.',
+    'page_invalid_error' => 'Masukkan angka halaman yang valid.',
     
     // Hero Section
     'discover_products' => 'Temukan Produk Terbaik',
