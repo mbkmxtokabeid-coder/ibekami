@@ -83,10 +83,10 @@
 
         {{-- Pagination --}}
         @if($this->paginatedData['totalPages'] > 1)
-            <div class="mt-12 flex flex-wrap justify-center items-center gap-2">
+            <div class="mt-12 flex flex-wrap justify-center items-center gap-1 sm:gap-2">
                 
                 <button wire:click="previousPage" @if($this->paginatedData['currentPage'] <= 1) disabled @endif
-                    class="w-10 h-10 flex items-center justify-center rounded-xl border border-[#A64E2F]/40 text-[#A64E2F] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F5EDE8] transition-colors outline-none font-bold">
+                    class="w-8 h-8 sm:w-10 sm:h-10 text-xs sm:text-base flex items-center justify-center rounded-xl border border-[#A64E2F]/40 text-[#A64E2F] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F5EDE8] transition-colors outline-none font-bold cursor-pointer">
                     &larr;
                 </button>
 
@@ -181,85 +181,99 @@
                     @endfor
                 </div>
 
-                <div class="sm:hidden inline-flex items-center"
-                     data-total-pages="{{ $this->paginatedData['totalPages'] }}"
-                     data-current-page="{{ $this->paginatedData['currentPage'] }}"
-                     x-data="{
-                         editing: false,
-                         jumpPage: '',
-                         open() {
-                             this.editing = true;
-                             this.jumpPage = '';
-                             this.$nextTick(() => this.$refs.mobilePageInput.focus());
-                         },
-                         close() {
-                             this.editing = false;
-                             this.jumpPage = '';
-                         },
-                         submit() {
-                             const totalPages = parseInt(this.$root.dataset.totalPages, 10) || 1;
-                             const currentPage = parseInt(this.$root.dataset.currentPage, 10) || 1;
-                             let target = parseInt(this.jumpPage, 10);
-                             if (!isNaN(target)) {
-                                 target = Math.max(1, Math.min(totalPages, target));
-                                 this.close();
-                                 if (target !== currentPage) {
-                                     $wire.setPage(target);
-                                 }
-                             } else {
-                                 this.close();
-                             }
-                         }
-                     }"
-                     @click.outside="close()">
-                    <button type="button"
-                            x-show="!editing"
-                            @click="open()"
-                            title="{{ __('messages.jump_to_page') }}"
-                            aria-label="{{ __('messages.jump_to_page') }}"
-                            class="h-10 px-3 flex items-center justify-center rounded-xl border border-[#A64E2F]/20 text-[#5C3D28] text-[12px] font-bold hover:bg-[#F5EDE8] transition-colors outline-none cursor-pointer">
-                        {{ __('messages.page') }} {{ $this->paginatedData['currentPage'] }} / {{ $this->paginatedData['totalPages'] }}
-                    </button>
-                    <form x-show="editing"
-                          x-cloak
-                          @submit.prevent="submit()"
-                          class="h-10 inline-flex items-center rounded-xl border border-[#A64E2F] bg-white dark:bg-[#231811] overflow-hidden shadow-sm">
-                        <input x-ref="mobilePageInput"
-                               x-model="jumpPage"
-                               type="number"
-                               inputmode="numeric"
-                               min="1"
-                               max="{{ $this->paginatedData['totalPages'] }}"
-                               placeholder="1-{{ $this->paginatedData['totalPages'] }}"
-                               data-msg-min="{{ __('messages.page_min_error') }}"
-                               data-msg-max="{{ __('messages.page_max_error', ['max' => $this->paginatedData['totalPages']]) }}"
-                               data-msg-invalid="{{ __('messages.page_invalid_error') }}"
-                               @invalid="
-                                   if ($el.validity.rangeUnderflow) {
-                                       $el.setCustomValidity($el.dataset.msgMin);
-                                   } else if ($el.validity.rangeOverflow) {
-                                       $el.setCustomValidity($el.dataset.msgMax);
-                                   } else if ($el.validity.badInput) {
-                                       $el.setCustomValidity($el.dataset.msgInvalid);
-                                   }
-                               "
-                               @input="$el.setCustomValidity('')"
-                               @keydown.escape.prevent="close()"
-                               aria-label="{{ __('messages.jump_to_page') }}"
-                               class="w-16 h-full px-2 text-center text-[12px] font-bold text-[#2C1A0E] dark:text-[#FDF5EC] bg-transparent outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                        <button type="submit"
-                                title="{{ __('messages.jump_to_page') }}"
-                                aria-label="{{ __('messages.jump_to_page') }}"
-                                class="h-full px-2.5 bg-[#A64E2F] text-white hover:bg-[#8E4025] transition-colors flex items-center justify-center cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                            </svg>
-                        </button>
-                    </form>
+                <div class="flex sm:hidden items-center gap-1">
+                    @for($i = 1; $i <= $this->paginatedData['totalPages']; $i++)
+                        @if($this->paginatedData['totalPages'] <= 4 || $i == 1 || $i == $this->paginatedData['totalPages'] || $i == $this->paginatedData['currentPage'])
+                            <button wire:key="mobile-page-btn-{{ $i }}"
+                                    wire:click="setPage({{ $i }})"
+                                    class="w-8 h-8 flex items-center justify-center rounded-xl font-bold text-[12px] transition-colors outline-none cursor-pointer
+                                    {{ $this->paginatedData['currentPage'] == $i ? 'bg-[#A64E2F] text-white shadow-md shadow-[#A64E2F]/20' : 'border border-[#A64E2F]/20 text-[#A64E2F] hover:bg-[#F5EDE8]' }}">
+                                {{ $i }}
+                            </button>
+                        @elseif(($i == $this->paginatedData['currentPage'] - 1 && $this->paginatedData['currentPage'] > 2) || ($i == $this->paginatedData['currentPage'] + 1 && $this->paginatedData['currentPage'] < $this->paginatedData['totalPages'] - 1))
+                            <div wire:key="mobile-page-ellipsis-{{ $i }}"
+                                 data-total-pages="{{ $this->paginatedData['totalPages'] }}"
+                                 data-current-page="{{ $this->paginatedData['currentPage'] }}"
+                                 x-data="{
+                                     editing: false,
+                                     jumpPage: '',
+                                     open() {
+                                         this.editing = true;
+                                         this.jumpPage = '';
+                                         this.$nextTick(() => this.$refs.mobilePageInput.focus());
+                                     },
+                                     close() {
+                                         this.editing = false;
+                                         this.jumpPage = '';
+                                     },
+                                     submit() {
+                                         const totalPages = parseInt(this.$root.dataset.totalPages, 10) || 1;
+                                         const currentPage = parseInt(this.$root.dataset.currentPage, 10) || 1;
+                                         let target = parseInt(this.jumpPage, 10);
+                                         if (!isNaN(target)) {
+                                             target = Math.max(1, Math.min(totalPages, target));
+                                             this.close();
+                                             if (target !== currentPage) {
+                                                 $wire.setPage(target);
+                                             }
+                                         } else {
+                                             this.close();
+                                         }
+                                     }
+                                 }"
+                                 @click.outside="close()"
+                                 class="inline-flex items-center">
+                                <button type="button"
+                                        x-show="!editing"
+                                        @click="open()"
+                                        title="{{ __('messages.jump_to_page') }}"
+                                        aria-label="{{ __('messages.jump_to_page') }}"
+                                        class="w-8 h-8 flex items-center justify-center rounded-xl font-bold text-[12px] transition-colors outline-none border border-[#A64E2F]/20 text-[#A64E2F] hover:bg-[#F5EDE8] cursor-pointer">
+                                    ...
+                                </button>
+                                <form x-show="editing"
+                                      x-cloak
+                                      @submit.prevent="submit()"
+                                      class="h-8 inline-flex items-center rounded-xl border border-[#A64E2F] bg-white dark:bg-[#231811] overflow-hidden shadow-sm">
+                                    <input x-ref="mobilePageInput"
+                                           x-model="jumpPage"
+                                           type="number"
+                                           inputmode="numeric"
+                                           min="1"
+                                           max="{{ $this->paginatedData['totalPages'] }}"
+                                           placeholder="1-{{ $this->paginatedData['totalPages'] }}"
+                                           data-msg-min="{{ __('messages.page_min_error') }}"
+                                           data-msg-max="{{ __('messages.page_max_error', ['max' => $this->paginatedData['totalPages']]) }}"
+                                           data-msg-invalid="{{ __('messages.page_invalid_error') }}"
+                                           @invalid="
+                                               if ($el.validity.rangeUnderflow) {
+                                                   $el.setCustomValidity($el.dataset.msgMin);
+                                               } else if ($el.validity.rangeOverflow) {
+                                                   $el.setCustomValidity($el.dataset.msgMax);
+                                               } else if ($el.validity.badInput) {
+                                                   $el.setCustomValidity($el.dataset.msgInvalid);
+                                               }
+                                           "
+                                           @input="$el.setCustomValidity('')"
+                                           @keydown.escape.prevent="close()"
+                                           aria-label="{{ __('messages.jump_to_page') }}"
+                                           class="w-12 h-full px-1 text-center text-[12px] font-bold text-[#2C1A0E] dark:text-[#FDF5EC] bg-transparent outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                    <button type="submit"
+                                            title="{{ __('messages.jump_to_page') }}"
+                                            aria-label="{{ __('messages.jump_to_page') }}"
+                                            class="h-full px-2 bg-[#A64E2F] text-white hover:bg-[#8E4025] transition-colors flex items-center justify-center cursor-pointer">
+                                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        @endif
+                    @endfor
                 </div>
 
                 <button wire:click="nextPage" @if($this->paginatedData['currentPage'] >= $this->paginatedData['totalPages']) disabled @endif
-                    class="w-10 h-10 flex items-center justify-center rounded-xl border border-[#A64E2F]/40 text-[#A64E2F] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F5EDE8] transition-colors outline-none font-bold">
+                    class="w-8 h-8 sm:w-10 sm:h-10 text-xs sm:text-base flex items-center justify-center rounded-xl border border-[#A64E2F]/40 text-[#A64E2F] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#F5EDE8] transition-colors outline-none font-bold cursor-pointer">
                     &rarr;
                 </button>
             </div>
