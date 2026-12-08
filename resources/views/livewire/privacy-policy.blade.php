@@ -44,7 +44,7 @@
             }
         });
     "
-    class="min-h-screen overflow-x-hidden bg-[#F4F1EA]
+    class="min-h-screen overflow-x-clip bg-[#F4F1EA]
            pt-24 pb-10 font-sans text-[#222222]
            antialiased transition-colors duration-200
            dark:bg-[#130D08] dark:text-[#D8C6B6]
@@ -79,7 +79,7 @@
             <!-- Daftar Isi Desktop -->
             <aside class="hidden w-1/4 lg:block">
                 <div
-                    class="sticky top-24 rounded-2xl border
+                    class="sticky top-28 rounded-2xl border
                            border-[#e0ddd5] bg-white p-6 shadow-sm
                            dark:border-white/10 dark:bg-[#231811]"
                 >
