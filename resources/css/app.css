@@ -294,17 +294,17 @@ html.dark .shadow-2xl {
 }
 
 html.dark #footer .btn-white-action {
-    background-color: #FFFFFF !important;
-    color: #130D08 !important;
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
 }
 
 html.dark #footer .btn-white-action:hover {
-    background-color: rgba(255, 255, 255, 0.95) !important;
+    background-color: rgba(0, 0, 0, 0.85) !important;
 }
 
 html.dark #footer .btn-white-action * {
-    color: #130D08 !important;
-    fill: #130D08 !important;
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
 }
 
 /* ========================================================

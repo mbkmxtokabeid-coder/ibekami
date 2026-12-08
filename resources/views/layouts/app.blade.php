@@ -437,7 +437,7 @@
                     Atur Ulang
                 </button>
                 <button @click="apply()"
-                    class="flex-1 py-3.5 rounded-2xl bg-[#ff9100] dark:bg-[#b35200] text-white font-bold text-[14px] hover:bg-[#e07d00] dark:hover:bg-[#994500] hover:shadow-lg hover:shadow-[#ff9100]/25 active:scale-[0.98] transition-all duration-200 shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
+                    class="flex-1 py-3.5 rounded-2xl bg-[#ff9100] dark:bg-[#b35200] text-white font-bold text-[14px] hover:bg-[#e07d00] dark:hover:bg-[#8F4100] hover:shadow-lg hover:shadow-[#ff9100]/25 active:scale-[0.98] transition-all duration-200 shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
                     <span>Terapkan</span>
                     <span x-show="tempTypes.length + tempCategories.length > 0"
                           class="px-2 py-0.5 text-[11px] bg-white/25 rounded-full font-black tracking-wide"

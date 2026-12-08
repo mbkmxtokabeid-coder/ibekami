@@ -51,7 +51,7 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    @click.throttle.2000ms
-                   class="group relative px-6 py-3.5 bg-[#FF9100] dark:bg-[#b35200] hover:bg-[#e07d00] dark:hover:bg-[#994500] text-[#2C1A0E] dark:text-white rounded-xl font-bold text-[13px] 
+                   class="group relative px-6 py-3.5 bg-[#FF9100] dark:bg-[#b35200] hover:bg-[#e07d00] dark:hover:bg-[#8F4100] text-[#2C1A0E] dark:text-white rounded-xl font-bold text-[13px] 
                    shadow-[0_4px_14px_rgba(255,145,0,0.35)] dark:shadow-[0_4px_14px_rgba(179,82,0,0.35)] hover:shadow-[0_8px_22px_rgba(255,145,0,0.45)] dark:hover:shadow-[0_8px_22px_rgba(179,82,0,0.45)] hover:-translate-y-[2px] active:scale-[0.98] transition-all duration-300 overflow-hidden text-center flex items-center justify-center">
                     <span class="relative z-10 flex items-center justify-center gap-2">
                         {{ __('messages.start_custom') }}

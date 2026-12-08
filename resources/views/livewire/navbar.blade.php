@@ -199,7 +199,7 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    @click.throttle.2000ms
-                   class="hidden md:flex items-center justify-center bg-[#ff9100] dark:bg-[#b35200] text-[#2C1A0E] dark:text-white px-5 xl:px-6 py-2 rounded-full text-[13px] font-bold shadow-[0_4px_14px_rgba(255,145,0,0.3)] dark:shadow-[0_4px_14px_rgba(179,82,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,145,0,0.4)] dark:hover:shadow-[0_6px_20px_rgba(179,82,0,0.4)] hover:-translate-y-0.5 hover:bg-[#e07d00] dark:hover:bg-[#994500] transition-all duration-300 outline-none shrink-0">
+                   class="hidden md:flex items-center justify-center bg-[#ff9100] dark:bg-[#b35200] text-[#2C1A0E] dark:text-white px-5 xl:px-6 py-2 rounded-full text-[13px] font-bold shadow-[0_4px_14px_rgba(255,145,0,0.3)] dark:shadow-[0_4px_14px_rgba(179,82,0,0.3)] hover:shadow-[0_6px_20px_rgba(255,145,0,0.4)] dark:hover:shadow-[0_6px_20px_rgba(179,82,0,0.4)] hover:-translate-y-0.5 hover:bg-[#e07d00] dark:hover:bg-[#8F4100] transition-all duration-300 outline-none shrink-0">
                     {{ __('messages.order') }}
                 </a>
 
@@ -348,7 +348,7 @@
                target="_blank"
                rel="noopener noreferrer"
                @click.throttle.2000ms
-               class="w-full py-3.5 bg-[#ff9100] dark:bg-[#b35200] text-[#2C1A0E] dark:text-white rounded-2xl font-bold text-[15px] shadow-lg shadow-[#ff9100]/25 dark:shadow-[#b35200]/25 active:scale-[0.98] hover:bg-[#e07d00] dark:hover:bg-[#994500] transition-all flex items-center justify-center gap-2 outline-none">
+               class="w-full py-3.5 bg-[#ff9100] dark:bg-[#b35200] text-[#2C1A0E] dark:text-white rounded-2xl font-bold text-[15px] shadow-lg shadow-[#ff9100]/25 dark:shadow-[#b35200]/25 active:scale-[0.98] hover:bg-[#e07d00] dark:hover:bg-[#8F4100] transition-all flex items-center justify-center gap-2 outline-none">
                 {{ __('messages.order_now') }}
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
