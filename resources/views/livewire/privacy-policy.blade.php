@@ -66,7 +66,7 @@
 
             <p
                 class="text-sm italic leading-relaxed
-                       text-gray-500 dark:text-[#9E8B7D]
+                       text-[#364153] dark:text-[#9E8B7D]
                        sm:text-base"
             >
                 {{ __('messages.last_updated') }}:
