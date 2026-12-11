@@ -65,8 +65,8 @@
             })"
             class="relative shrink-0 flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl border transition-all duration-200 active:scale-90 hover:scale-105 cursor-pointer select-none
                 {{ count($selectedTypes) > 0 || count($selectedCategories) > 0
-                    ? 'bg-[#ff9100] dark:bg-[#b35200] text-white border-[#ff9100] dark:border-[#b35200] shadow-md shadow-[#ff9100]/25'
-                    : 'bg-white dark:bg-[#231811] text-black dark:text-[#b35200] border-[#ff9100]/40 dark:border-[#b35200]/40 hover:bg-[#fff7ee] dark:hover:bg-[#2c1d15]' }}">
+                    ? 'bg-[#ff9100] dark:bg-[#b35200] text-black dark:text-white border-[#ff9100] dark:border-[#b35200] shadow-md shadow-[#ff9100]/25'
+                    : 'bg-white dark:bg-[#231811] text-[#7a5d48] dark:text-[#b35200] border-[#ff9100]/40 dark:border-[#b35200]/40 hover:bg-[#fff7ee] dark:hover:bg-[#2c1d15]' }}">
             <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
             </svg>
