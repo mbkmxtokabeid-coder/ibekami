@@ -78,7 +78,7 @@
 
             <!-- 2. Desktop Links -->
             <div class="hidden lg:flex items-center gap-1 xl:gap-2">
-                <a href="{{ url('/') }}" class="px-4 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold transition-all outline-none {{ request()->is('/') ? 'text-[#b35200] dark:text-[#ff9100] font-bold' : 'text-[#5C3D28] dark:text-white hover:text-[#b35200] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15]' }}">
+                <a href="{{ url('/') }}" class="px-4 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold transition-all outline-none {{ request()->is('/') ? 'text-[#853C00] dark:text-[#ff9100] font-bold' : 'text-[#473734] dark:text-white hover:text-[#853C00] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15]' }}">
                     {{ __('messages.home') }}
                 </a>
                 
@@ -87,8 +87,8 @@
                     <button @click="catalogMenuOpen = !catalogMenuOpen" @click.outside="catalogMenuOpen = false" 
                             aria-label="{{ __('messages.catalog') }}, {{ app()->getLocale() === 'id' ? 'buka menu' : 'open menu' }}"
                             :aria-expanded="catalogMenuOpen ? 'true' : 'false'"
-                            class="flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold transition-all outline-none cursor-pointer {{ request()->routeIs('katalog*') ? 'text-[#b35200] dark:text-[#ff9100] font-bold' : 'text-[#5C3D28] dark:text-white hover:text-[#b35200] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15]' }}"
-                            :class="catalogMenuOpen ? 'bg-white/60 dark:bg-[#231811] text-[#b35200] dark:text-[#ff9100] shadow-sm font-bold' : ''">
+                            class="flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold transition-all outline-none cursor-pointer {{ request()->routeIs('katalog*') ? 'text-[#853C00] dark:text-[#ff9100] font-bold' : 'text-[#473734] dark:text-white hover:text-[#853C00] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15]' }}"
+                            :class="catalogMenuOpen ? 'bg-white/60 dark:bg-[#231811] text-[#853C00] dark:text-[#ff9100] shadow-sm font-bold' : ''">
                         {{ __('messages.catalog') }}
                         <svg class="w-3.5 h-3.5 transition-transform duration-300" :class="{'rotate-180': catalogMenuOpen}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </button>
@@ -131,12 +131,12 @@
                     </div>
                 </div>
 
-                <a href="{{ route('mesin') }}" class="px-4 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold transition-all outline-none {{ request()->routeIs('mesin') ? 'text-[#b35200] dark:text-[#ff9100] font-bold' : 'text-[#5C3D28] dark:text-white hover:text-[#b35200] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15]' }}">
+                <a href="{{ route('mesin') }}" class="px-4 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold transition-all outline-none {{ request()->routeIs('mesin') ? 'text-[#853C00] dark:text-[#ff9100] font-bold' : 'text-[#473734] dark:text-white hover:text-[#853C00] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15]' }}">
                     {{ __('messages.our_machines') }}
                 </a>
                 <a href="{{ url('/#footer') }}" 
                    @click="if (document.getElementById('footer')) { $event.preventDefault(); document.getElementById('footer').scrollIntoView({ behavior: 'smooth' }); }"
-                   class="px-4 py-2 rounded-full text-[#5C3D28] dark:text-white text-[13px] xl:text-[14px] font-semibold hover:text-[#b35200] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15] transition-all outline-none">
+                   class="px-4 py-2 rounded-full text-[#473734] dark:text-white text-[13px] xl:text-[14px] font-semibold hover:text-[#853C00] dark:hover:text-[#ff9100] hover:font-bold hover:bg-white/50 dark:hover:bg-[#2A1D15] transition-all outline-none">
                     {{ __('messages.information') }}
                 </a>
             </div>
@@ -264,14 +264,14 @@
              style="overscroll-behavior: contain; -webkit-overflow-scrolling: touch;">
             <a href="{{ url('/') }}" 
                @click="mobileMenuOpen = false;"
-               class="px-4 py-3 {{ request()->is('/') ? 'font-bold text-[#b35200] dark:text-[#ff9100]' : 'font-semibold text-[#5C3D28] dark:text-white hover:font-bold hover:text-[#b35200] dark:hover:text-[#ff9100]' }} hover:bg-[#fff2e0]/80 dark:hover:bg-[#2A1D15] rounded-2xl text-[15px] transition-colors">{{ __('messages.home') }}</a>
+               class="px-4 py-3 {{ request()->is('/') ? 'font-bold text-[#853C00] dark:text-[#ff9100]' : 'font-semibold text-[#473734] dark:text-white hover:font-bold hover:text-[#853C00] dark:hover:text-[#ff9100]' }} hover:bg-[#fff2e0]/80 dark:hover:bg-[#2A1D15] rounded-2xl text-[15px] transition-colors">{{ __('messages.home') }}</a>
             
             <!-- Katalog Dropdown (Mobile) -->
             <div class="bg-[#fff2e0]/40 dark:bg-[#130D08]/60 rounded-2xl border border-transparent dark:border-white/5">
                 <button @click="catalogMenuOpen = !catalogMenuOpen" 
                         aria-label="{{ __('messages.catalog') }}, {{ app()->getLocale() === 'id' ? 'buka menu' : 'open menu' }}"
                         :aria-expanded="catalogMenuOpen ? 'true' : 'false'"
-                        class="w-full flex justify-between items-center px-4 py-3 text-[15px] {{ request()->routeIs('katalog*') ? 'font-bold text-[#b35200] dark:text-[#ff9100]' : 'font-semibold text-[#2C1A0E] dark:text-white hover:font-bold hover:text-[#b35200] dark:hover:text-[#ff9100]' }} outline-none active:scale-[0.99] transition-transform duration-200 cursor-pointer">
+                        class="w-full flex justify-between items-center px-4 py-3 text-[15px] {{ request()->routeIs('katalog*') ? 'font-bold text-[#853C00] dark:text-[#ff9100]' : 'font-semibold text-[#473734] dark:text-white hover:font-bold hover:text-[#853C00] dark:hover:text-[#ff9100]' }} outline-none active:scale-[0.99] transition-transform duration-200 cursor-pointer">
                     {{ __('messages.catalog') }}
                     <svg class="w-5 h-5 transition-transform duration-300 text-[#b35200] dark:text-[#ff9100]" :class="{'rotate-180': catalogMenuOpen}" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </button>
@@ -315,10 +315,10 @@
 
             <a href="{{ route('mesin') }}" 
                @click="mobileMenuOpen = false;"
-               class="px-4 py-3 {{ request()->routeIs('mesin') ? 'font-bold text-[#b35200] dark:text-[#ff9100]' : 'font-semibold text-[#5C3D28] dark:text-white hover:font-bold hover:text-[#b35200] dark:hover:text-[#ff9100]' }} hover:bg-[#fff2e0]/80 dark:hover:bg-[#2A1D15] rounded-2xl text-[15px] transition-colors">{{ __('messages.our_machines') }}</a>
+               class="px-4 py-3 {{ request()->routeIs('mesin') ? 'font-bold text-[#853C00] dark:text-[#ff9100]' : 'font-semibold text-[#473734] dark:text-white hover:font-bold hover:text-[#853C00] dark:hover:text-[#ff9100]' }} hover:bg-[#fff2e0]/80 dark:hover:bg-[#2A1D15] rounded-2xl text-[15px] transition-colors">{{ __('messages.our_machines') }}</a>
             <a href="{{ url('/#footer') }}" 
                @click="mobileMenuOpen = false; if (document.getElementById('footer')) { $event.preventDefault(); document.getElementById('footer').scrollIntoView({ behavior: 'smooth' }); }"
-               class="px-4 py-3 font-semibold hover:font-bold text-[#5C3D28] dark:text-white hover:text-[#b35200] dark:hover:text-[#ff9100] hover:bg-[#fff2e0]/80 dark:hover:bg-[#2A1D15] rounded-2xl text-[15px] transition-colors">{{ __('messages.information') }}</a>
+               class="px-4 py-3 font-semibold hover:font-bold text-[#473734] dark:text-white hover:text-[#853C00] dark:hover:text-[#ff9100] hover:bg-[#fff2e0]/80 dark:hover:bg-[#2A1D15] rounded-2xl text-[15px] transition-colors">{{ __('messages.information') }}</a>
             
             <!-- Mobile Theme Switcher Row -->
             <div @click="toggleTheme()" class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#fff2e0]/60 dark:bg-[#2c1d15] my-1 cursor-pointer select-none transition-colors">
