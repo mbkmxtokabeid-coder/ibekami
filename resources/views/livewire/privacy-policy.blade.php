@@ -83,13 +83,13 @@
                            border-[#e0ddd5] bg-white p-6 shadow-sm
                            dark:border-white/10 dark:bg-[#231811]"
                 >
-                    <h5
+                    <p
                         class="mb-5 text-xs font-black uppercase
                                tracking-widest text-[#A65D3B]
                                dark:text-[#b35200]"
                     >
                         {{ __('messages.table_of_contents') }}
-                    </h5>
+                    </p>
 
                     <ul class="space-y-1">
                         @foreach (range(1, 6) as $number)
@@ -144,7 +144,7 @@
                             id="section-1"
                             class="min-w-0 scroll-mt-28"
                         >
-                            <h3
+                            <h2
                                 class="mb-5 border-l-4 border-[#A65D3B]
                                        pl-3 text-lg font-bold uppercase
                                        leading-snug tracking-wide
@@ -155,7 +155,7 @@
                                        sm:pl-5 sm:text-xl"
                             >
                                 1. {{ __('messages.section_1_title') }}
-                            </h3>
+                            </h2>
 
                             <p
                                 class="mb-4 leading-relaxed text-gray-600
@@ -189,7 +189,7 @@
                             id="section-2"
                             class="min-w-0 scroll-mt-28"
                         >
-                            <h3
+                            <h2
                                 class="mb-5 border-l-4 border-[#A65D3B]
                                        pl-3 text-lg font-bold uppercase
                                        leading-snug tracking-wide
@@ -200,7 +200,7 @@
                                        sm:pl-5 sm:text-xl"
                             >
                                 2. {{ __('messages.section_2_title') }}
-                            </h3>
+                            </h2>
 
                             <p class="mb-4 leading-relaxed text-gray-600 dark:text-[#D8C6B6]">
                                 {{ __('messages.section_2_intro') }}
@@ -223,7 +223,7 @@
                             id="section-3"
                             class="min-w-0 scroll-mt-28"
                         >
-                            <h3
+                            <h2
                                 class="mb-5 border-l-4 border-[#A65D3B]
                                        pl-3 text-lg font-bold uppercase
                                        leading-snug tracking-wide
@@ -234,7 +234,7 @@
                                        sm:pl-5 sm:text-xl"
                             >
                                 3. {{ __('messages.section_3_title') }}
-                            </h3>
+                            </h2>
 
                             <p class="leading-relaxed text-gray-600 dark:text-[#D8C6B6]">
                                 {{ __('messages.section_3_content') }}
@@ -246,7 +246,7 @@
                             id="section-4"
                             class="min-w-0 scroll-mt-28"
                         >
-                            <h3
+                            <h2
                                 class="mb-5 border-l-4 border-[#A65D3B]
                                        pl-3 text-lg font-bold uppercase
                                        leading-snug tracking-wide
@@ -257,7 +257,7 @@
                                        sm:pl-5 sm:text-xl"
                             >
                                 4. {{ __('messages.section_4_title') }}
-                            </h3>
+                            </h2>
 
                             <p class="leading-relaxed text-gray-600 dark:text-[#D8C6B6]">
                                 {{ __('messages.section_4_content') }}
@@ -269,7 +269,7 @@
                             id="section-5"
                             class="min-w-0 scroll-mt-28"
                         >
-                            <h3
+                            <h2
                                 class="mb-5 border-l-4 border-[#A65D3B]
                                        pl-3 text-lg font-bold uppercase
                                        leading-snug tracking-wide
@@ -280,7 +280,7 @@
                                        sm:pl-5 sm:text-xl"
                             >
                                 5. {{ __('messages.section_5_title') }}
-                            </h3>
+                            </h2>
 
                             <p class="mb-4 leading-relaxed text-gray-600 dark:text-[#D8C6B6]">
                                 {{ __('messages.section_5_intro') }}
@@ -303,7 +303,7 @@
                             id="section-6"
                             class="min-w-0 scroll-mt-28"
                         >
-                            <h3
+                            <h2
                                 class="mb-5 border-l-4 border-[#A65D3B]
                                        pl-3 text-lg font-bold uppercase
                                        leading-snug tracking-wide
@@ -314,7 +314,7 @@
                                        sm:pl-5 sm:text-xl"
                             >
                                 6. {{ __('messages.section_6_title') }}
-                            </h3>
+                            </h2>
 
                             <p class="mb-6 leading-relaxed text-gray-600 dark:text-[#D8C6B6] sm:mb-8">
                                 {{ __('messages.section_6_intro') }}
